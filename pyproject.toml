@@ -1,0 +1,17 @@
+[tool.pytest.ini_options]
+testpaths = ["apps/api/tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+# B008: File()/Form() in defaults is canonical FastAPI. BLE001/S110/S112: the
+# codebase intentionally degrades (Redis→memory, Qdrant→in-memory, VLM→mock).
+# ASYNC230: tiny JSON bookkeeping writes in routes/scripts.
+ignore = ["B008", "BLE001", "S110", "S112", "ASYNC230"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

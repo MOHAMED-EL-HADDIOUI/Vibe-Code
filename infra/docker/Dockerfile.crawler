@@ -1,0 +1,10 @@
+FROM mcr.microsoft.com/playwright/python:v1.44.0-jammy
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /code
+COPY apps/api/requirements.txt apps/api/requirements.txt
+RUN pip install --no-cache-dir -r apps/api/requirements.txt && python -m playwright install --with-deps chromium
+COPY apps/api /code/apps/api
+COPY services /code/services
+COPY packages /code/packages
+COPY scripts /code/scripts
+CMD ["python", "scripts/crawl.py", "--help"]

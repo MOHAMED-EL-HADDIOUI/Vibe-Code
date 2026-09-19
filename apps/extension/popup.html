@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { width: 280px; margin: 0; padding: 14px; font: 13px/1.5 system-ui, sans-serif; color: #18181b; }
+      h1 { font-size: 14px; margin: 0 0 8px; }
+      label { display: block; margin-top: 8px; font-size: 12px; color: #52525b; }
+      input { width: 100%; box-sizing: border-box; margin-top: 2px; padding: 6px 8px; border: 1px solid #d4d4d8; border-radius: 6px; }
+      button { width: 100%; margin-top: 10px; padding: 8px; border: 0; border-radius: 6px; background: #7c3aed; color: #fff; font-weight: 600; cursor: pointer; }
+      button.secondary { background: #f4f4f5; color: #18181b; }
+      p { font-size: 12px; color: #71717a; }
+    </style>
+  </head>
+  <body>
+    <h1>VibeSearch</h1>
+    <label>Describe an interface <input id="q" placeholder="dark analytics dashboard" /></label>
+    <button id="go">Search interfaces</button>
+    <button id="save" class="secondary">Save settings</button>
+    <label>API base <input id="api" /></label>
+    <label>Web origin <input id="web" /></label>
+    <p>Tip: right-click any image → “Search similar UI”, or right-click → “Capture element…”.</p>
+    <script src="popup.js"></script>
+  </body>
+</html>

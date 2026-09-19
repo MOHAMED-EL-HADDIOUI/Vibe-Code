@@ -1,0 +1,45 @@
+name: vibesearch-dev
+# Local dev: infra only. Run web + api on the host for hot reload:
+#   docker compose -f docker-compose.dev.yml up -d
+#   pnpm dev   (or: pnpm dev:web + pnpm dev:api in two terminals)
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: vibesearch
+      POSTGRES_PASSWORD: vibesearch
+      POSTGRES_DB: vibesearch
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  qdrant:
+    image: qdrant/qdrant:v1.9.4
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  minio:
+    image: minio/minio:RELEASE.2024-06-13T22-53-53Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+volumes:
+  pgdata:
+  qdrant_data:
+  minio_data:

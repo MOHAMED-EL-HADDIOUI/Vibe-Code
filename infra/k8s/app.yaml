@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vibesearch-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: vibesearch-api }
+  template:
+    metadata:
+      labels: { app: vibesearch-api }
+    spec:
+      containers:
+        - name: api
+          image: vibesearch/api:latest
+          ports: [{ containerPort: 8000 }]
+          env:
+            - { name: DEMO_MODE, value: "false" }
+          resources:
+            requests: { cpu: "250m", memory: "512Mi" }
+            limits: { cpu: "2000m", memory: "2Gi" }
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vibesearch-api
+spec:
+  selector: { app: vibesearch-api }
+  ports: [{ port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vibesearch-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: vibesearch-web }
+  template:
+    metadata:
+      labels: { app: vibesearch-web }
+    spec:
+      containers:
+        - name: web
+          image: vibesearch/web:latest
+          ports: [{ containerPort: 3000 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vibesearch-web
+spec:
+  selector: { app: vibesearch-web }
+  ports: [{ port: 3000, targetPort: 3000 }]
+  type: LoadBalancer

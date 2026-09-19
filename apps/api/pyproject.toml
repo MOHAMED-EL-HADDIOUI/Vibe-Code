@@ -1,0 +1,32 @@
+[project]
+name = "vibesearch-api"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<0.117",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "python-multipart>=0.0.9",
+  "pillow>=10.3",
+  "numpy>=1.26",
+  "httpx>=0.27",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+# B008: File()/Form() in defaults is canonical FastAPI. BLE001/S110/S112: the
+# codebase intentionally degrades (Redis→memory, Qdrant→in-memory, VLM→mock);
+# fallbacks are logged where it matters. ASYNC230: tiny JSON bookkeeping writes.
+ignore = ["B008", "BLE001", "S110", "S112", "ASYNC230"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

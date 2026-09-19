@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "VibeSearch — Search the web by interface",
+  "version": "0.1.0",
+  "description": "Right-click any image or element to find similar UIs, sources and code.",
+  "permissions": ["contextMenus", "activeTab", "scripting", "storage"],
+  "host_permissions": ["http://localhost:8000/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "VibeSearch" },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}

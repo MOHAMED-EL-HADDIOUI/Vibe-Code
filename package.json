@@ -1,0 +1,31 @@
+{
+  "name": "vibesearch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VibeSearch — Search the web by interface.",
+  "packageManager": "pnpm@9.0.0",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api -c blue,green \"pnpm --filter @vibesearch/web dev\" \"pnpm dev:api\"",
+    "dev:api": "python -m uvicorn app.main:app --reload --port 8000 --app-dir apps/api",
+    "dev:web": "pnpm --filter @vibesearch/web dev",
+    "build": "pnpm --filter @vibesearch/web build",
+    "test": "pnpm --filter @vibesearch/web test && python -m pytest apps/api/tests -q",
+    "test:e2e": "pnpm --filter @vibesearch/web test:e2e",
+    "lint": "pnpm --filter @vibesearch/web lint && python -m ruff check apps/api services scripts",
+    "typecheck": "pnpm --filter @vibesearch/web typecheck && python -m mypy apps/api/app",
+    "seed": "python scripts/seed.py",
+    "crawl": "python scripts/crawl.py",
+    "index": "python scripts/index.py",
+    "eval": "python scripts/eval.py"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
