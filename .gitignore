@@ -14,9 +14,11 @@ venv/
 .mypy_cache/
 .ruff_cache/
 
+# Local environment files and secrets; keep safe example templates tracked.
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!.env.*.example
 *.pem
 *.key
 
